@@ -63,10 +63,6 @@ This project includes a Windows build helper, so a separately installed Gradle d
 
 The build helper downloads Gradle 9.9.1 on its first run and verifies the downloaded distribution. You can also build with Gradle 9.9.1 directly by running `gradle build` from the project directory.
 
-## License
-
-No license has been selected for this repository yet. Unless a license is added, the source code remains subject to the default copyright rules; do not assume that it is available for reuse, modification, or redistribution.
-
 ## Credits
 
 Created by **Phrenzye**, with extensive AI assistance during implementation, debugging, configuration, and documentation.
