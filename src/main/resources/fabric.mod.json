@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "trident_reforged",
+  "version": "${version}",
+  "name": "Trident Reforged",
+  "description": "Makes the trident a truly useful late-game ranged weapon.",
+  "authors": [
+    "Phrenzye"
+  ],
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.phrenzye.tridentreforged.TridentReforged"
+    ],
+    "modmenu": [
+      "dev.phrenzye.tridentreforged.client.TridentReforgedModMenu"
+    ]
+  },
+  "mixins": [
+    "trident_reforged.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": ">=0.168.0+26.3"
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "icon": "assets/trident_reforged/icon.png"
+}

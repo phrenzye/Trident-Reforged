@@ -1,0 +1,17 @@
+Trident Reforged Fabric 0.1.0 - corrected source project
+Static review and source edits completed.
+Mappings declaration removed for Minecraft 26.3 non-obfuscated environment.
+Fabric Loader and Fabric API dependencies use `implementation` (required by non-remapping Loom).
+Loyalty thresholds separated: return trigger Y <= -60; emergency void boundary Y < -200.
+Impaling JSON preserved byte-for-byte from the supplied source archive.
+NOT COMPILED / NOT GAME-TESTED in this environment (Java 21 only; no dependency downloads).
+
+## Config + Mod Menu integration
+
+Added JSON configuration at `config/trident_reforged.json` and an optional Mod Menu 21.0.3 config-screen entrypoint. The screen cycles the Impaling damage value, toggles Impaling target mode and Loyalty void protection, and exposes mutually exclusive 2x return acceleration modes. The Mod Menu API is compile-only and is not a required runtime dependency.
+
+The Impaling damage option scales the existing thrown-trident Impaling bonus (base projectile damage 8.0) while preserving the existing data-driven enchantment definition. Vanilla target mode uses `#minecraft:sensitive_to_impaling`. Return acceleration doubles the Loyalty acceleration term rather than multiplying accumulated velocity.
+
+This source revision has not been built or tested in Minecraft in this environment. Compile and test with Java 25 / Gradle 9.9.1 / Minecraft 26.3 before treating it as verified.
+
+Final presentation update: English-language Mod Menu settings, the supplied 256x256 PNG mod icon, and the English mod description are included.

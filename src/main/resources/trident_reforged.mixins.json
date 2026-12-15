@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "dev.phrenzye.tridentreforged.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "EntityVoidMixin",
+    "ThrownTridentMixin",
+    "ThrownTridentAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,25 @@
+Trident Reforged Fabric 0.1.0 - build and logic fixes
+
+1. Removed `mappings loom.officialMojangMappings()` from build.gradle.
+   Minecraft 26.3 is unobfuscated; Fabric's `net.fabricmc.fabric-loom` plugin
+   is the correct non-remapping Loom plugin and does not need a mappings config.
+2. Replaced `modImplementation` with standard `implementation` for Fabric Loader
+   and Fabric API. The non-remapping Loom plugin for Minecraft 26.1+ uses the
+   standard Gradle dependency configurations; mod-augmented configurations are
+   for remapping Loom projects.
+3. Fixed the Loyalty threshold interaction: ThrownTridentMixin no longer calls
+   discard() below Y=-200. Y=-60 only activates the vanilla return branch;
+   EntityVoidMixin alone controls the emergency void-removal boundary.
+4. Kept the emergency protection scoped to ThrownTrident with positive vanilla
+   Loyalty return acceleration. At Y >= -200 onBelowWorld removal is cancelled;
+   below -200 vanilla removal is allowed.
+5. Kept impaling.json byte-for-byte unchanged.
+6. Hardened the PowerShell Java check to require Java major version 25 exactly.
+
+Build status: NOT COMPILED in the preparation environment (only Java 21 is
+installed and external dependency downloads are unavailable). The project must
+still be built with build.bat on a machine with Java 25 and network access.
+
+## Optional Mod Menu integration
+
+Added the optional Mod Menu Java API for Minecraft 26.3 (21.0.3) as a compile-only dependency. The project does not declare Mod Menu as a required runtime dependency; its config screen is registered through the `modmenu` entrypoint and is loaded only when Mod Menu is installed. The config itself remains usable through `config/trident_reforged.json` without Mod Menu.
